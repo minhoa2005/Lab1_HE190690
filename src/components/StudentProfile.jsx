@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import studentProfile from "../datas/student";
 
-export default function StudentProfile() {
-  const [online, setOnline] = useState(studentProfile.isOnline);
+export default function StudentProfile({ online, setOnline }) {
   return (
     <div style={{ textAlign: "left" }}>
       <div>
@@ -32,7 +31,10 @@ export default function StudentProfile() {
             ? "Online - Student is available now"
             : "Offline - Student is not available now"}
         </p>
-        <button style={{ padding: "10px", borderRadius: "10px" }}>
+        <button
+          style={{ padding: "10px", borderRadius: "10px" }}
+          onClick={setOnline}
+        >
           Switch to {online ? "Offline" : "Online"}
         </button>
       </div>
